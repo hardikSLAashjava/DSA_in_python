@@ -1,0 +1,32 @@
+Remove duplicates from Sorted List II
+
+Description-
+
+You are given the head of a sorted linked list.
+Delete all nodes that have duplicate numbers, leaving only distinct numbers from the original list.
+Return the linked list sorted as well.
+
+Note-
+In this problem we have to remove from the front also nodes and remove nodes in the middle also. and also we have to traverse through the whole list and check for all the duplicates for a particular node in the list. 
+
+class Solution:
+    def deleteDuplicates(self, head):
+        dummy = ListNode(0, head)
+        prev = dummy
+        curr = head
+
+        while curr:
+            # If curr starts a run of duplicates, skip to the end of the run
+            if curr.next and curr.val == curr.next.val:
+                dup = curr.val
+                while curr and curr.val == dup: # we check for the all the duplicates in the linked list
+                    curr = curr.next
+                prev.next = curr      # drop the whole run
+            else:
+                prev = curr           # curr is unique, keep it
+                curr = curr.next
+
+        return dummy.next
+
+
+In this problem we use dummy node because the dummy node would contain the link of the first node of the updated sorted linked list. 
